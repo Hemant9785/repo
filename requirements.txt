@@ -1,0 +1,10 @@
+# Core ML dependencies (inherited from system site packages or installed inside venv)
+torch==2.5.1+cu118
+torchvision==0.20.1+cu118
+transformers>=4.47.1
+peft>=0.2.0
+accelerate>=0.33.0
+safetensors>=0.2.0
+decord
+ujson>=5.0.0
+opencv-python

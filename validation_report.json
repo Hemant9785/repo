@@ -1,0 +1,131 @@
+{
+  "verdict": "PASS",
+  "failures": [],
+  "reports": {
+    "Part 1: Vision Encoder Type": {
+      "status": "PASS",
+      "type": "<class 'transformers.models.dinov2.modeling_dinov2.Dinov2Model'>",
+      "class_name": "Dinov2Model",
+      "model_type": "dinov2"
+    },
+    "Part 2: Parameter Count": {
+      "status": "PASS",
+      "param_count": 22056576,
+      "expected_range": "20M - 25M"
+    },
+    "Part 3: Checkpoint Origin": {
+      "status": "PASS",
+      "name_or_path": "facebook/dinov2-small"
+    },
+    "Part 4: Processor Replacement": {
+      "status": "PASS",
+      "class": "<class 'transformers.models.bit.image_processing_bit.BitImageProcessor'>",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "size": {
+        "shortest_edge": 256
+      },
+      "crop_size": {
+        "height": 224,
+        "width": 224
+      }
+    },
+    "Part 5: Feature Dimensions": {
+      "status": "PASS",
+      "raw_shape": [
+        1,
+        257,
+        384
+      ],
+      "hidden_dimension": 384,
+      "sequence_length": 257,
+      "projector_in_features": 384
+    },
+    "Part 6: Hook Integration": {
+      "status": "PASS",
+      "vision_no_cls_stats": {
+        "shape": [
+          1,
+          256,
+          384
+        ],
+        "mean": 0.10040698200464249,
+        "std": 2.7434604167938232,
+        "dtype": "torch.float32"
+      },
+      "projector_in_stats": {
+        "shape": [
+          1,
+          256,
+          384
+        ],
+        "mean": 0.1005859375,
+        "std": 2.75,
+        "dtype": "torch.bfloat16"
+      }
+    },
+    "Part 7: SigLIP Residue": {
+      "status": "PASS",
+      "residues": []
+    },
+    "Part 8: Tensor Flow": {
+      "status": "PASS",
+      "pixel_values": {
+        "shape": [
+          1,
+          1,
+          3,
+          224,
+          224
+        ],
+        "dtype": "torch.float32",
+        "device": "cpu"
+      },
+      "vision_features": {
+        "shape": [
+          1,
+          257,
+          384
+        ],
+        "dtype": "torch.float32",
+        "device": "cpu"
+      },
+      "projector_output": {
+        "shape": [
+          1,
+          16,
+          576
+        ],
+        "dtype": "torch.bfloat16",
+        "device": "cpu"
+      },
+      "llm_input_embeddings": {
+        "shape": [
+          1,
+          22,
+          576
+        ],
+        "dtype": "torch.bfloat16",
+        "device": "cpu"
+      }
+    },
+    "Part 9: Gradient Flow": {
+      "status": "PASS",
+      "dino_grad_norm": 2508.218017578125,
+      "proj_grad_norm": 83.0,
+      "smollm_grad_norm": 0.419921875
+    },
+    "Part 10: Negative Test": {
+      "status": "PASS",
+      "logits_diff": 4.40625
+    }
+  }
+}
